@@ -1,0 +1,11 @@
+# Install the appropriate PyTorch 2.11.0 build first. See README.md.
+# PyTorch is deliberately not listed here because CUDA wheels use a separate
+# package index and must be selected for the user's hardware.
+numpy==2.2.6
+scipy==1.15.3
+matplotlib==3.10.3
+wfdb==4.3.0
+neurokit2==0.2.13
+requests==2.32.4
+pytest==8.4.0
+

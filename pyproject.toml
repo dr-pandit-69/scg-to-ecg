@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scg-to-ecg"
+version = "1.0.0"
+description = "Portable reproduction code for SCG-to-ECG reconstruction and HRV evaluation."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+
+[project.scripts]
+scg-to-ecg = "scg_to_ecg.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,66 @@
+{
+  "experiment_name": "cibcb2026_paper_protocol",
+  "seed": 1337,
+  "paths": {
+    "data_root": "data/cebsdb",
+    "checkpoint_dir": "checkpoints",
+    "output_dir": "outputs",
+    "reference_results_dir": "reference_results"
+  },
+  "signal": {
+    "raw_sampling_rate": 5000,
+    "sampling_rate": 500,
+    "window_seconds": 2.0,
+    "hop_seconds": 1.0,
+    "ecg_bandpass_hz": [0.5, 150.0],
+    "scg_bandpass_hz": [0.5, 100.0],
+    "notch_hz": 50.0,
+    "notch_q": 30.0,
+    "filter_order": 4,
+    "ecg_lead": "I"
+  },
+  "model": {
+    "d_model": 128,
+    "attention_heads": 8,
+    "transformer_layers": 4,
+    "dropout": 0.1,
+    "spectrogram_n_fft": 256,
+    "spectrogram_overlap": 128
+  },
+  "training": {
+    "batch_size": 16,
+    "epochs": 60,
+    "warmup_epochs": 10,
+    "generator_learning_rate": 0.0001,
+    "discriminator_learning_rate": 0.0001,
+    "adam_beta1": 0.5,
+    "adam_beta2": 0.999,
+    "weight_decay": 0.0001,
+    "reconstruction_weight": 100.0,
+    "physiology_weight": 0.2,
+    "adversarial_loss": "lsgan",
+    "save_every": 10,
+    "num_workers": 0
+  },
+  "protocol": {
+    "name": "historical_record_level_split",
+    "train_records": [
+      "p014", "b014", "p013", "b005", "b004", "m007", "m005", "b016",
+      "b018", "m019", "m009", "m001", "b001", "m014", "p019", "p012",
+      "b017", "p020", "m011", "p001", "b012", "m017", "p018", "m006",
+      "p017", "m002", "p009", "b003", "m003", "m008", "p006", "p002",
+      "b013", "m010", "m013", "p011", "b006", "p008", "b011", "b015",
+      "p016", "b002"
+    ],
+    "validation_records": ["m004", "p010", "b007", "b010", "p003", "m012"],
+    "test_records": [
+      "m018", "b020", "p015", "p007", "b009", "p004",
+      "b008", "p005", "m015", "b019", "m020", "m016"
+    ],
+    "expected_windows": {
+      "train": 50020,
+      "validation": 7194,
+      "test": 14388
+    }
+  }
+}
